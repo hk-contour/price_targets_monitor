@@ -269,16 +269,14 @@
     "ZM"
   ],
   "2026-12-01": [
-    "6098",
-    "6752",
-    "6981",
-    "7751",
     "AAPL",
     "ACN",
+    "AG1G",
     "AMAT",
     "ANET",
     "ARMK",
     "BILL",
+    "CDW",
     "CNXC",
     "CTAS",
     "DKNG",
@@ -289,6 +287,8 @@
     "EXLS",
     "EXPE",
     "FICO",
+    "FIX",
+    "FOXA",
     "G",
     "GEV",
     "GLBE",
@@ -306,6 +306,7 @@
     "META",
     "NVDA",
     "NYT",
+    "PUBP",
     "RBLX",
     "RHI",
     "RRX",
@@ -318,8 +319,6 @@
     "TTWO",
     "U",
     "VRSK",
-    "W",
-    "XYZ",
-    "ZM"
+    "W"
   ]
 }
