@@ -269,9 +269,6 @@
     "W"
   ],
   "2026-12-02": [
-    "6098",
-    "6752",
-    "7751",
     "AAPL",
     "ACN",
     "AG1G",
@@ -283,17 +280,14 @@
     "CNXC",
     "CTAS",
     "DKNG",
-    "DOCS",
     "DUOL",
     "EFX",
     "ETN",
     "EXLS",
-    "EXPE",
     "FICO",
     "FIX",
     "FOXA",
     "G",
-    "GEV",
     "GLBE",
     "GRMN",
     "HPE",
@@ -314,15 +308,16 @@
     "RBLX",
     "RHI",
     "RRX",
+    "SNDK",
     "SOLS",
     "SPOT",
     "TER",
     "TRMB",
     "TT",
+    "TTAN",
     "TTWO",
     "U",
     "VRSK",
-    "W",
-    "YOU"
+    "W"
   ]
 }
