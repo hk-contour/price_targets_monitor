@@ -51,7 +51,7 @@
     },
     "AMD": {
       "analyst": "MS",
-      "date": "2026-11-27"
+      "date": "2026-12-04"
     },
     "AMZN": {
       "analyst": "MS",
@@ -127,7 +127,7 @@
     },
     "CSGP": {
       "analyst": "JC",
-      "date": "2026-11-27"
+      "date": "2026-12-04"
     },
     "CTSH": {
       "analyst": "BK",
@@ -155,7 +155,7 @@
     },
     "DT": {
       "analyst": "MS",
-      "date": "2026-11-27"
+      "date": "2026-12-04"
     },
     "DUOL": {
       "analyst": "JC",
@@ -167,7 +167,7 @@
     },
     "ETSY": {
       "analyst": "JC",
-      "date": "2026-11-27"
+      "date": "2026-12-04"
     },
     "FIG": {
       "analyst": "BT",
@@ -542,6 +542,10 @@
     "ON": {
       "analyst": "MS",
       "date": "2026-11-13"
+    },
+    "ORCL": {
+      "analyst": "BT",
+      "date": "2026-12-04"
     },
     "PANW": {
       "analyst": "MS",
