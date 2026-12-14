@@ -130,7 +130,12 @@ CONFIG = {
     "earnings_dates_path": "earnings_dates.json",   # who has reported recently
     "pt_submissions_path": "pt_submissions.json",   # inbox: when a target was last SUBMITTED
     "overrides_path":      "overrides.json",        # hand-owned per-name decisions (never generated)
-    "state_path":          "stale_alerts_state.json",
+    # Nudge ledgers. TEST RUNS MUST NOT TOUCH THE LIVE ONE: a nudge only counts
+    # once it has actually reached an analyst. Keeping two ledgers means test
+    # runs exercise the full cadence without spending anyone's real nudges, and
+    # go-live starts from a clean sheet rather than a pile of test-run history.
+    "state_path":          "stale_alerts_state.json",        # live: real nudges only
+    "state_path_test":     "stale_alerts_state.test.json",   # test mode: preview only
 
     # Flag open-ended overrides for review once they are this old.
     "override_review_days": 90,
@@ -595,6 +600,11 @@ def load_state(path: str) -> dict:
         return empty
 
 
+def active_state_path() -> str:
+    """The ledger this run writes to — test runs never touch the live one."""
+    return CONFIG["state_path_test"] if CONFIG["test_mode"] else CONFIG["state_path"]
+
+
 def save_state(state: dict, path: str):
     with open(path, "w") as f:
         json.dump(state, f, indent=2, sort_keys=True)
@@ -906,7 +916,8 @@ def build_summary_email(all_analyst_alerts: dict, skipped_no_port: list,
             f"<th style='padding:8px 10px;font-size:12px;text-align:right'>Price</th>"
             f"<th style='padding:8px 10px;font-size:12px'>PT Age</th>"
             f"<th style='padding:8px 10px;font-size:12px'>Reason</th>"
-            f"<th style='padding:8px 10px;font-size:12px'>Nudge #</th>"
+            f"<th style='padding:8px 10px;font-size:12px'>"
+            f"{'Would be' if CONFIG['test_mode'] else 'Nudge #'}</th>"
             f"</tr></thead><tbody>{rows}</tbody></table>"
         )
 
@@ -1157,6 +1168,23 @@ def build_summary_email(all_analyst_alerts: dict, skipped_no_port: list,
             f"</tr></thead><tbody>{err_rows}</tbody></table>"
         )
 
+    # ── Test-mode banner ──────────────────────────────────────────────────────
+    # While test_mode is on, nothing has ever reached an analyst, so the nudge
+    # counters describe test runs and nothing else. Say so plainly rather than
+    # letting "2nd nudge" imply someone has been chased twice.
+    test_banner = ""
+    if CONFIG["test_mode"]:
+        test_banner = (
+            f"<p style='font-family:Arial,sans-serif;font-size:12px;background:#eef2ff;"
+            f"color:#3730a3;padding:8px 12px;border-left:4px solid #6366f1;margin:8px 0'>"
+            f"<b>No analyst has been contacted.</b> Every email this run was routed to "
+            f"{CONFIG['test_email']}. The nudge column is a preview of what each analyst "
+            f"<i>would</i> receive, counted in a separate test ledger "
+            f"(<code>{CONFIG['state_path_test']}</code>). The live ledger "
+            f"(<code>{CONFIG['state_path']}</code>) is untouched, so at go-live every "
+            f"name below starts fresh at a 1st nudge.</p>"
+        )
+
     # ── Membership snapshot banner ─────────────────────────────────────────────
     snap_banner = ""
     if snapshot_warning:
@@ -1177,6 +1205,7 @@ def build_summary_email(all_analyst_alerts: dict, skipped_no_port: list,
   Portfolio membership: 12-month master snapshot generated {pf_meta.get('generated', '?')}.
   Price-target data as of <b>{pt_asof}</b> ({pt_asof_src}).
 </p>
+{test_banner}
 {snap_banner}
 {alerts_table}
 {unver_html}
@@ -1283,7 +1312,11 @@ def run():
         pt_asof = max(pt_asof, date.fromisoformat(sub_meta["generated"]))
         pt_asof_src = f"inbox read {sub_meta['generated']}; {n_sub} submissions applied"
     log.info(f"Price-target data as of {pt_asof} ({pt_asof_src}).")
-    state              = load_state(CONFIG["state_path"])
+    state_path         = active_state_path()
+    state              = load_state(state_path)
+    if CONFIG["test_mode"]:
+        log.info(f"TEST MODE — nudge ledger is {state_path}; the live ledger "
+                 f"({CONFIG['state_path']}) is untouched.")
 
     today = date.today()
 
@@ -1534,7 +1567,7 @@ def run():
     summary_subject = f"Stale PT Alert Summary - {today.strftime('%b %d')} - {total_alerts} alert(s)"
     send_email(summary_html, summary_subject, CONFIG["test_email"])
 
-    save_state(state, CONFIG["state_path"])
+    save_state(state, state_path)
     log.info("Done.")
 
 
