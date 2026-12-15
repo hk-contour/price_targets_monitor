@@ -279,10 +279,6 @@
     "ZM"
   ],
   "2026-12-15": [
-    "3034",
-    "6098",
-    "6857",
-    "7751",
     "AAPL",
     "ACN",
     "AG1G",
@@ -293,11 +289,9 @@
     "CRM",
     "CTAS",
     "CTSH",
-    "CVNA",
     "DKNG",
     "DOCS",
     "DUOL",
-    "EFX",
     "ETN",
     "EXLS",
     "EXPE",
@@ -310,10 +304,10 @@
     "INFY",
     "INTU",
     "IRM",
+    "LION",
     "LYFT",
     "LYV",
     "MANH",
-    "NICE",
     "NYT",
     "PUBP",
     "RBLX",
@@ -324,6 +318,7 @@
     "VRSK",
     "W",
     "XYZ",
+    "Z",
     "ZM"
   ]
 }
